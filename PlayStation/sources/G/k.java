@@ -1,0 +1,318 @@
+package G;
+
+import A.I;
+import A.InterfaceC0643u0;
+import A.q1;
+import android.util.Pair;
+import android.util.Rational;
+import android.util.Size;
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.Collections;
+import java.util.HashMap;
+import java.util.Iterator;
+import java.util.LinkedHashMap;
+import java.util.List;
+import java.util.Map;
+import p354x.C3236g0;
+
+/* JADX INFO: compiled from: SupportedOutputSizesSorter.java */
+/* JADX INFO: loaded from: classes.dex */
+public class k {
+
+    /* JADX INFO: renamed from: a, reason: collision with root package name */
+    private final I f2661a;
+
+    /* JADX INFO: renamed from: b, reason: collision with root package name */
+    private final int f2662b;
+
+    /* JADX INFO: renamed from: c, reason: collision with root package name */
+    private final int f2663c;
+
+    /* JADX INFO: renamed from: d, reason: collision with root package name */
+    private final Rational f2664d;
+
+    /* JADX INFO: renamed from: e, reason: collision with root package name */
+    private final l f2665e;
+
+    public k(I i10, Size size) {
+        this.f2661a = i10;
+        this.f2662b = i10.a();
+        this.f2663c = i10.k();
+        Rational rationalH = size != null ? h(size) : i(i10);
+        this.f2664d = rationalH;
+        this.f2665e = new l(i10, rationalH);
+    }
+
+    private static LinkedHashMap<Rational, List<Size>> a(List<Size> list, O.a aVar, Rational rational) {
+        return b(o(list), aVar, rational);
+    }
+
+    private static LinkedHashMap<Rational, List<Size>> b(Map<Rational, List<Size>> map, O.a aVar, Rational rational) {
+        boolean z10 = true;
+        if (rational != null && rational.getNumerator() < rational.getDenominator()) {
+            z10 = false;
+        }
+        Rational rationalN = n(aVar.b(), z10);
+        if (aVar.a() == 0) {
+            Rational rationalN2 = n(aVar.b(), z10);
+            for (Rational rational2 : new ArrayList(map.keySet())) {
+                if (!rational2.equals(rationalN2)) {
+                    map.remove(rational2);
+                }
+            }
+        }
+        ArrayList<Rational> arrayList = new ArrayList(map.keySet());
+        Collections.sort(arrayList, new D.a.C0023a(rationalN, rational));
+        LinkedHashMap<Rational, List<Size>> linkedHashMap = new LinkedHashMap<>();
+        for (Rational rational3 : arrayList) {
+            linkedHashMap.put(rational3, map.get(rational3));
+        }
+        return linkedHashMap;
+    }
+
+    private List<Size> c(List<Size> list, O.c cVar, int i10) {
+        if (cVar.a() != 1) {
+            return list;
+        }
+        ArrayList arrayList = new ArrayList();
+        arrayList.addAll(list);
+        arrayList.addAll(this.f2661a.o(i10));
+        Collections.sort(arrayList, new D.e(true));
+        return arrayList;
+    }
+
+    private static void d(LinkedHashMap<Rational, List<Size>> linkedHashMap, Size size) {
+        int iC = K.d.c(size);
+        Iterator<Rational> it = linkedHashMap.keySet().iterator();
+        while (it.hasNext()) {
+            List<Size> list = linkedHashMap.get(it.next());
+            ArrayList arrayList = new ArrayList();
+            for (Size size2 : list) {
+                if (K.d.c(size2) <= iC) {
+                    arrayList.add(size2);
+                }
+            }
+            list.clear();
+            list.addAll(arrayList);
+        }
+    }
+
+    private static List<Size> e(List<Size> list, O.b bVar, int i10, int i11, int i12) {
+        if (bVar == null) {
+            return list;
+        }
+        List<Size> listA = bVar.a(new ArrayList(list), D.c.a(D.c.b(i10), i11, i12 == 1));
+        if (list.containsAll(listA)) {
+            return listA;
+        }
+        throw new IllegalArgumentException("The returned sizes list of the resolution filter must be a subset of the provided sizes list.");
+    }
+
+    private static void f(LinkedHashMap<Rational, List<Size>> linkedHashMap, O.d dVar) {
+        if (dVar == null) {
+            return;
+        }
+        Iterator<Rational> it = linkedHashMap.keySet().iterator();
+        while (it.hasNext()) {
+            g(linkedHashMap.get(it.next()), dVar);
+        }
+    }
+
+    private static void g(List<Size> list, O.d dVar) {
+        if (list.isEmpty()) {
+            return;
+        }
+        int iB = dVar.b();
+        if (dVar.equals(O.d.f6390c)) {
+            return;
+        }
+        Size sizeA = dVar.a();
+        if (iB == 0) {
+            s(list, sizeA);
+            return;
+        }
+        if (iB == 1) {
+            q(list, sizeA, true);
+            return;
+        }
+        if (iB == 2) {
+            q(list, sizeA, false);
+        } else if (iB == 3) {
+            r(list, sizeA, true);
+        } else {
+            if (iB != 4) {
+                return;
+            }
+            r(list, sizeA, false);
+        }
+    }
+
+    private Rational h(Size size) {
+        return new Rational(size.getWidth(), size.getHeight());
+    }
+
+    private Rational i(I i10) {
+        List<Size> listU = i10.u(256);
+        if (listU.isEmpty()) {
+            return null;
+        }
+        Size size = (Size) Collections.max(listU, new D.e());
+        return new Rational(size.getWidth(), size.getHeight());
+    }
+
+    private List<Size> j(List<Pair<Integer, Size[]>> list, int i10) {
+        List<Size> listL = l(list, i10);
+        if (listL == null) {
+            listL = this.f2661a.u(i10);
+        }
+        ArrayList arrayList = new ArrayList(listL);
+        Collections.sort(arrayList, new D.e(true));
+        if (arrayList.isEmpty()) {
+            C3236g0.l("SupportedOutputSizesCollector", "The retrieved supported resolutions from camera info internal is empty. Format is " + i10 + ".");
+        }
+        return arrayList;
+    }
+
+    static List<Rational> k(List<Size> list) {
+        ArrayList arrayList = new ArrayList();
+        arrayList.add(D.a.f1442a);
+        arrayList.add(D.a.f1444c);
+        for (Size size : list) {
+            Rational rational = new Rational(size.getWidth(), size.getHeight());
+            if (!arrayList.contains(rational)) {
+                Iterator it = arrayList.iterator();
+                do {
+                    if (!it.hasNext()) {
+                        arrayList.add(rational);
+                        break;
+                    }
+                } while (!D.a.a(size, (Rational) it.next()));
+            }
+        }
+        return arrayList;
+    }
+
+    private List<Size> l(List<Pair<Integer, Size[]>> list, int i10) {
+        Size[] sizeArr;
+        if (list != null) {
+            for (Pair<Integer, Size[]> pair : list) {
+                if (((Integer) pair.first).intValue() == i10) {
+                    sizeArr = (Size[]) pair.second;
+                }
+            }
+            sizeArr = null;
+        } else {
+            sizeArr = null;
+        }
+        if (sizeArr == null) {
+            return null;
+        }
+        return Arrays.asList(sizeArr);
+    }
+
+    static Rational n(int i10, boolean z10) {
+        if (i10 != -1) {
+            if (i10 == 0) {
+                return z10 ? D.a.f1442a : D.a.f1443b;
+            }
+            if (i10 == 1) {
+                return z10 ? D.a.f1444c : D.a.f1445d;
+            }
+            C3236g0.c("SupportedOutputSizesCollector", "Undefined target aspect ratio: " + i10);
+        }
+        return null;
+    }
+
+    static Map<Rational, List<Size>> o(List<Size> list) {
+        HashMap map = new HashMap();
+        Iterator<Rational> it = k(list).iterator();
+        while (it.hasNext()) {
+            map.put(it.next(), new ArrayList());
+        }
+        for (Size size : list) {
+            for (Rational rational : map.keySet()) {
+                if (D.a.a(size, rational)) {
+                    ((List) map.get(rational)).add(size);
+                }
+            }
+        }
+        return map;
+    }
+
+    public static List<Size> p(O.c cVar, List<Size> list, Size size, int i10, Rational rational, int i11, int i12) {
+        LinkedHashMap<Rational, List<Size>> linkedHashMapA = a(list, cVar.b(), rational);
+        if (size != null) {
+            d(linkedHashMapA, size);
+        }
+        f(linkedHashMapA, cVar.d());
+        ArrayList arrayList = new ArrayList();
+        Iterator<List<Size>> it = linkedHashMapA.values().iterator();
+        while (it.hasNext()) {
+            for (Size size2 : it.next()) {
+                if (!arrayList.contains(size2)) {
+                    arrayList.add(size2);
+                }
+            }
+        }
+        return e(arrayList, cVar.c(), i10, i11, i12);
+    }
+
+    static void q(List<Size> list, Size size, boolean z10) {
+        ArrayList arrayList = new ArrayList();
+        for (int size2 = list.size() - 1; size2 >= 0; size2--) {
+            Size size3 = list.get(size2);
+            if (size3.getWidth() >= size.getWidth() && size3.getHeight() >= size.getHeight()) {
+                break;
+            }
+            arrayList.add(0, size3);
+        }
+        list.removeAll(arrayList);
+        Collections.reverse(list);
+        if (z10) {
+            list.addAll(arrayList);
+        }
+    }
+
+    private static void r(List<Size> list, Size size, boolean z10) {
+        ArrayList arrayList = new ArrayList();
+        for (int i10 = 0; i10 < list.size(); i10++) {
+            Size size2 = list.get(i10);
+            if (size2.getWidth() <= size.getWidth() && size2.getHeight() <= size.getHeight()) {
+                break;
+            }
+            arrayList.add(0, size2);
+        }
+        list.removeAll(arrayList);
+        if (z10) {
+            list.addAll(arrayList);
+        }
+    }
+
+    private static void s(List<Size> list, Size size) {
+        boolean zContains = list.contains(size);
+        list.clear();
+        if (zContains) {
+            list.add(size);
+        }
+    }
+
+    public List<Size> m(q1<?> q1Var) {
+        InterfaceC0643u0 interfaceC0643u0 = (InterfaceC0643u0) q1Var;
+        List<Size> listR = interfaceC0643u0.r(null);
+        if (listR != null) {
+            return listR;
+        }
+        O.c cVarS = interfaceC0643u0.S(null);
+        List<Size> listJ = j(interfaceC0643u0.n(null), q1Var.s());
+        if (cVarS == null) {
+            return this.f2665e.f(listJ, q1Var);
+        }
+        Size sizeI = ((InterfaceC0643u0) q1Var).i(null);
+        int iY = interfaceC0643u0.Y(0);
+        if (!q1Var.U(false)) {
+            listJ = c(listJ, cVarS, q1Var.s());
+        }
+        return p(interfaceC0643u0.o(), listJ, sizeI, iY, this.f2664d, this.f2662b, this.f2663c);
+    }
+}

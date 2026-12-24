@@ -1,0 +1,11 @@
+package A6;
+
+import android.os.VibratorManager;
+
+/* JADX INFO: compiled from: R8$$SyntheticClass */
+/* JADX INFO: loaded from: classes2.dex */
+public final /* synthetic */ class a {
+    public static /* bridge */ /* synthetic */ VibratorManager a(Object obj) {
+        return (VibratorManager) obj;
+    }
+}

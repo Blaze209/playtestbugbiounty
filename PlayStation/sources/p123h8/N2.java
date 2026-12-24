@@ -1,0 +1,160 @@
+package p123h8;
+
+import p109g9.a;
+import p109g9.b;
+
+/* JADX INFO: compiled from: com.google.mlkit:vision-common@@17.3.0 */
+/* JADX INFO: loaded from: classes2.dex */
+public final class N2 implements a {
+
+    /* JADX INFO: renamed from: a, reason: collision with root package name */
+    public static final a f35947a = new N2();
+
+    private N2() {
+    }
+
+    @Override // p109g9.a
+    public final void a(b bVar) {
+        bVar.a(I3.class, C2779u1.f36475a);
+        bVar.a(N4.class, C2.f35566a);
+        bVar.a(J3.class, C2786v1.f36536a);
+        bVar.a(N3.class, C2800x1.f36581a);
+        bVar.a(L3.class, C2793w1.f36553a);
+        bVar.a(M3.class, C2807y1.f36620a);
+        bVar.a(C2691h3.class, W0.f36048a);
+        bVar.a(C2684g3.class, V0.f36026a);
+        bVar.a(C2795w3.class, C2731n1.f36314a);
+        bVar.a(G4.class, C2780u2.f36527a);
+        bVar.a(C2677f3.class, U0.f36014a);
+        bVar.a(C2670e3.class, T0.f36007a);
+        bVar.a(W3.class, K1.f35889a);
+        bVar.a(C2693h5.class, C2689h1.f36198a);
+        bVar.a(C2774t3.class, C2710k1.f36245a);
+        bVar.a(C2754q3.class, C2682g1.f36177a);
+        bVar.a(X3.class, L1.f35918a);
+        bVar.a(D4.class, C2759r2.f36387a);
+        bVar.a(E4.class, C2766s2.f36399a);
+        bVar.a(C4.class, C2753q2.f36375a);
+        bVar.a(R3.class, E1.f35600a);
+        bVar.a(C2686g5.class, C0.f35561a);
+        bVar.a(S3.class, F1.f35612a);
+        bVar.a(C2678f4.class, T1.f36010a);
+        bVar.a(C2699i4.class, W1.f36054a);
+        bVar.a(C2692h4.class, V1.f36032a);
+        bVar.a(C2685g4.class, U1.f36017a);
+        bVar.a(C2768s4.class, C2676f2.f36169a);
+        bVar.a(C2775t4.class, C2683g2.f36184a);
+        bVar.a(C2789v4.class, C2704j2.f36234a);
+        bVar.a(C2782u4.class, C2697i2.f36221a);
+        bVar.a(Q3.class, D1.f35589a);
+        bVar.a(C2796w4.class, C2711k2.f36250a);
+        bVar.a(C2803x4.class, C2718l2.f36282a);
+        bVar.a(C2810y4.class, C2725m2.f36300a);
+        bVar.a(C2816z4.class, C2732n2.f36325a);
+        bVar.a(B4.class, C2739o2.f36339a);
+        bVar.a(A4.class, C2746p2.f36365a);
+        bVar.a(C2761r4.class, C2648b2.f36122a);
+        bVar.a(D3.class, C2765s1.f36395a);
+        bVar.a(C2748p4.class, C2662d2.f36147a);
+        bVar.a(C2741o4.class, C2655c2.f36137a);
+        bVar.a(C2755q4.class, C2669e2.f36159a);
+        bVar.a(F4.class, C2773t2.f36422a);
+        bVar.a(T4.class, J2.f35881a);
+        bVar.a(T2.class, I0.f35862a);
+        bVar.a(R2.class, G0.f35835a);
+        bVar.a(Q2.class, F0.f35608a);
+        bVar.a(S2.class, H0.f35845a);
+        bVar.a(V2.class, K0.f35885a);
+        bVar.a(U2.class, J0.f35874a);
+        bVar.a(W2.class, L0.f35914a);
+        bVar.a(X2.class, M0.f35924a);
+        bVar.a(Y2.class, N0.f35939a);
+        bVar.a(Z2.class, O0.f35960a);
+        bVar.a(C2642a3.class, P0.f35969a);
+        bVar.a(T.class, C2806y0.f36618a);
+        bVar.a(V.class, A0.f35529a);
+        bVar.a(U.class, C2812z0.f36638a);
+        bVar.a(B3.class, C2752q1.f36371a);
+        bVar.a(C2698i3.class, X0.f36065a);
+        bVar.a(C2763s.class, X.f36061a);
+        bVar.a(r.class, Y.f36075a);
+        bVar.a(C2740o3.class, C2661d1.f36140a);
+        bVar.a(C2777u.class, Z.f36095a);
+        bVar.a(C2770t.class, C2639a0.f36105a);
+        bVar.a(A.class, C2681g0.f36173a);
+        bVar.a(C2811z.class, C2688h0.f36191a);
+        bVar.a(C2791w.class, C2646b0.f36116a);
+        bVar.a(C2784v.class, C2653c0.f36127a);
+        bVar.a(H.class, C2723m0.f36293a);
+        bVar.a(G.class, C2730n0.f36309a);
+        bVar.a(L.class, C2751q0.f36367a);
+        bVar.a(K.class, C2757r0.f36377a);
+        bVar.a(S.class, C2792w0.f36549a);
+        bVar.a(Q.class, C2799x0.f36575a);
+        bVar.a(N.class, C2764s0.f36391a);
+        bVar.a(M.class, C2771t0.f36415a);
+        bVar.a(P.class, C2778u0.f36432a);
+        bVar.a(O.class, C2785v0.f36531a);
+        bVar.a(C2651b5.class, C2801x2.f36586a);
+        bVar.a(U4.class, Y0.f36080a);
+        bVar.a(Y4.class, C1.f35563a);
+        bVar.a(X4.class, B1.f35552a);
+        bVar.a(V4.class, C2696i1.f36213a);
+        bVar.a(C2644a5.class, C2794w2.f36563a);
+        bVar.a(Z4.class, C2787v2.f36544a);
+        bVar.a(C2658c5.class, C2808y2.f36625a);
+        bVar.a(W4.class, C2738o1.f36336a);
+        bVar.a(C2679f5.class, L2.f35920a);
+        bVar.a(C2672e5.class, M2.f35931a);
+        bVar.a(C2665d5.class, K2.f35896a);
+        bVar.a(H4.class, C2814z2.f36647a);
+        bVar.a(A3.class, C2745p1.f36357a);
+        bVar.a(E3.class, C2772t1.f36420a);
+        bVar.a(P2.class, D0.f35582a);
+        bVar.a(C2781u3.class, C2717l1.f36278a);
+        bVar.a(C3.class, C2758r1.f36383a);
+        bVar.a(C2747p3.class, C2668e1.f36155a);
+        bVar.a(C2719l3.class, C2640a1.f36111a);
+        bVar.a(C2726m3.class, C2647b1.f36120a);
+        bVar.a(C2712k3.class, Z0.f36099a);
+        bVar.a(C2733n3.class, C2654c1.f36135a);
+        bVar.a(P3.class, A1.f35534a);
+        bVar.a(O3.class, C2813z1.f36644a);
+        bVar.a(C2750q.class, W.f36040a);
+        bVar.a(Q4.class, F2.f35614a);
+        bVar.a(S4.class, H2.f35851a);
+        bVar.a(R4.class, G2.f35838a);
+        bVar.a(O2.class, B0.f35547a);
+        bVar.a(C2663d3.class, S0.f35998a);
+        bVar.a(C2656c3.class, R0.f35987a);
+        bVar.a(C2649b3.class, Q0.f35979a);
+        bVar.a(T3.class, H1.f35849a);
+        bVar.a(V3.class, J1.f35878a);
+        bVar.a(U3.class, I1.f35866a);
+        bVar.a(C2805y.class, C2667e0.f36151a);
+        bVar.a(C2798x.class, C2674f0.f36163a);
+        bVar.a(Y3.class, M1.f35928a);
+        bVar.a(C2650b4.class, P1.f35973a);
+        bVar.a(Z3.class, N1.f35943a);
+        bVar.a(C2643a4.class, O1.f35964a);
+        bVar.a(D.class, C2695i0.f36209a);
+        bVar.a(C.class, C2702j0.f36227a);
+        bVar.a(J4.class, B2.f35557a);
+        bVar.a(I4.class, A2.f35537a);
+        bVar.a(O4.class, D2.f35594a);
+        bVar.a(P4.class, E2.f35606a);
+        bVar.a(C2706j4.class, X1.f36069a);
+        bVar.a(C2734n4.class, C2641a2.f36114a);
+        bVar.a(C2713k4.class, Y1.f36091a);
+        bVar.a(C2727m4.class, Z1.f36101a);
+        bVar.a(J.class, C2737o0.f36332a);
+        bVar.a(I.class, C2744p0.f36352a);
+        bVar.a(C2788v3.class, C2724m1.f36297a);
+        bVar.a(C2760r3.class, C2703j1.f36232a);
+        bVar.a(C2657c4.class, Q1.f35984a);
+        bVar.a(C2671e4.class, S1.f36001a);
+        bVar.a(C2664d4.class, R1.f35992a);
+        bVar.a(F.class, C2709k0.f36241a);
+        bVar.a(E.class, C2716l0.f36274a);
+    }
+}

@@ -1,0 +1,19 @@
+package K2;
+
+import app.notifee.core.event.NotificationEvent;
+import kotlin.Metadata;
+
+/* JADX INFO: compiled from: StorageNotLowTracker.kt */
+/* JADX INFO: loaded from: classes.dex */
+@Metadata(d1 = {"\u0000\b\n\u0002\u0010\u000e\n\u0002\b\u0004\"\u0014\u0010\u0003\u001a\u00020\u00008\u0002X\u0082\u0004¢\u0006\u0006\n\u0004\b\u0001\u0010\u0002¨\u0006\u0004"}, d2 = {"", "a", "Ljava/lang/String;", "TAG", "work-runtime_release"}, k = 2, mv = {1, NotificationEvent.TYPE_TRIGGER_NOTIFICATION_CREATED, 1}, xi = 48)
+public final class m {
+
+    /* JADX INFO: renamed from: a, reason: collision with root package name */
+    private static final String f4538a;
+
+    static {
+        String strI = G2.i.i("StorageNotLowTracker");
+        kotlin.jvm.internal.l.f(strI, "tagWithPrefix(\"StorageNotLowTracker\")");
+        f4538a = strI;
+    }
+}

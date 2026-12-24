@@ -1,0 +1,143 @@
+package com.bugsnag.android;
+
+import app.notifee.core.event.BlockStateEvent;
+import com.bugsnag.android.internal.StateObserver;
+import java.util.Iterator;
+import java.util.List;
+import kotlin.jvm.internal.DefaultConstructorMarker;
+
+/* JADX INFO: compiled from: FeatureFlagState.kt */
+/* JADX INFO: loaded from: classes.dex */
+@kotlin.Metadata(d1 = {"\u0000L\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0010\u000e\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0004\n\u0002\u0010\u001c\n\u0002\u0018\u0002\n\u0002\b\u0006\n\u0002\u0010 \n\u0002\b\t\n\u0002\u0010\b\n\u0002\b\u0002\n\u0002\u0010\u0000\n\u0000\n\u0002\u0010\u000b\n\u0002\b\u0005\b\u0080\b\u0018\u00002\u00020\u00012\u00020\u0002B\u0011\u0012\b\b\u0002\u0010\u0004\u001a\u00020\u0003¢\u0006\u0004\b\u0005\u0010\u0006J\u0017\u0010\n\u001a\u00020\t2\u0006\u0010\b\u001a\u00020\u0007H\u0016¢\u0006\u0004\b\n\u0010\u000bJ!\u0010\n\u001a\u00020\t2\u0006\u0010\b\u001a\u00020\u00072\b\u0010\f\u001a\u0004\u0018\u00010\u0007H\u0016¢\u0006\u0004\b\n\u0010\rJ\u001d\u0010\u0010\u001a\u00020\t2\f\u0010\u0004\u001a\b\u0012\u0004\u0012\u00020\u000f0\u000eH\u0016¢\u0006\u0004\b\u0010\u0010\u0011J\u0017\u0010\u0012\u001a\u00020\t2\u0006\u0010\b\u001a\u00020\u0007H\u0016¢\u0006\u0004\b\u0012\u0010\u000bJ\u000f\u0010\u0013\u001a\u00020\tH\u0016¢\u0006\u0004\b\u0013\u0010\u0014J\r\u0010\u0015\u001a\u00020\t¢\u0006\u0004\b\u0015\u0010\u0014J\u0013\u0010\u0017\u001a\b\u0012\u0004\u0012\u00020\u000f0\u0016¢\u0006\u0004\b\u0017\u0010\u0018J\r\u0010\u0019\u001a\u00020\u0000¢\u0006\u0004\b\u0019\u0010\u001aJ\u0010\u0010\u001b\u001a\u00020\u0003HÆ\u0003¢\u0006\u0004\b\u001b\u0010\u001cJ\u001a\u0010\u0019\u001a\u00020\u00002\b\b\u0002\u0010\u0004\u001a\u00020\u0003HÆ\u0001¢\u0006\u0004\b\u0019\u0010\u001dJ\u0010\u0010\u001e\u001a\u00020\u0007HÖ\u0001¢\u0006\u0004\b\u001e\u0010\u001fJ\u0010\u0010!\u001a\u00020 HÖ\u0001¢\u0006\u0004\b!\u0010\"J\u001a\u0010&\u001a\u00020%2\b\u0010$\u001a\u0004\u0018\u00010#HÖ\u0003¢\u0006\u0004\b&\u0010'R\u0017\u0010\u0004\u001a\u00020\u00038\u0006¢\u0006\f\n\u0004\b\u0004\u0010(\u001a\u0004\b)\u0010\u001c¨\u0006*"}, d2 = {"Lcom/bugsnag/android/FeatureFlagState;", "Lcom/bugsnag/android/BaseObservable;", "Lcom/bugsnag/android/FeatureFlagAware;", "Lcom/bugsnag/android/FeatureFlags;", "featureFlags", "<init>", "(Lcom/bugsnag/android/FeatureFlags;)V", "", "name", "Lqc/E;", "addFeatureFlag", "(Ljava/lang/String;)V", "variant", "(Ljava/lang/String;Ljava/lang/String;)V", "", "Lcom/bugsnag/android/FeatureFlag;", "addFeatureFlags", "(Ljava/lang/Iterable;)V", "clearFeatureFlag", "clearFeatureFlags", "()V", "emitObservableEvent", "", "toList", "()Ljava/util/List;", "copy", "()Lcom/bugsnag/android/FeatureFlagState;", "component1", "()Lcom/bugsnag/android/FeatureFlags;", "(Lcom/bugsnag/android/FeatureFlags;)Lcom/bugsnag/android/FeatureFlagState;", "toString", "()Ljava/lang/String;", "", "hashCode", "()I", "", "other", "", "equals", "(Ljava/lang/Object;)Z", "Lcom/bugsnag/android/FeatureFlags;", "getFeatureFlags", "bugsnag-android-core_release"}, k = 1, mv = {1, BlockStateEvent.TYPE_CHANNEL_BLOCKED, 1}, xi = 48)
+public final /* data */ class FeatureFlagState extends BaseObservable implements FeatureFlagAware {
+    private final FeatureFlags featureFlags;
+
+    /* JADX WARN: Multi-variable type inference failed */
+    public FeatureFlagState() {
+        this(null, 1, 0 == true ? 1 : 0);
+    }
+
+    public static /* synthetic */ FeatureFlagState copy$default(FeatureFlagState featureFlagState, FeatureFlags featureFlags, int i10, Object obj) {
+        if ((i10 & 1) != 0) {
+            featureFlags = featureFlagState.featureFlags;
+        }
+        return featureFlagState.copy(featureFlags);
+    }
+
+    @Override // com.bugsnag.android.FeatureFlagAware
+    public void addFeatureFlag(String name) {
+        this.featureFlags.addFeatureFlag(name);
+        if (getObservers$bugsnag_android_core_release().isEmpty()) {
+            return;
+        }
+        StateEvent.AddFeatureFlag addFeatureFlag = new StateEvent.AddFeatureFlag(name, null, 2, null);
+        Iterator<T> it = getObservers$bugsnag_android_core_release().iterator();
+        while (it.hasNext()) {
+            ((StateObserver) it.next()).onStateChange(addFeatureFlag);
+        }
+    }
+
+    @Override // com.bugsnag.android.FeatureFlagAware
+    public void addFeatureFlags(Iterable<FeatureFlag> featureFlags) {
+        for (FeatureFlag featureFlag : featureFlags) {
+            addFeatureFlag(featureFlag.getKey(), featureFlag.getValue());
+        }
+    }
+
+    @Override // com.bugsnag.android.FeatureFlagAware
+    public void clearFeatureFlag(String name) {
+        this.featureFlags.clearFeatureFlag(name);
+        if (getObservers$bugsnag_android_core_release().isEmpty()) {
+            return;
+        }
+        StateEvent.ClearFeatureFlag clearFeatureFlag = new StateEvent.ClearFeatureFlag(name);
+        Iterator<T> it = getObservers$bugsnag_android_core_release().iterator();
+        while (it.hasNext()) {
+            ((StateObserver) it.next()).onStateChange(clearFeatureFlag);
+        }
+    }
+
+    @Override // com.bugsnag.android.FeatureFlagAware
+    public void clearFeatureFlags() {
+        this.featureFlags.clearFeatureFlags();
+        if (getObservers$bugsnag_android_core_release().isEmpty()) {
+            return;
+        }
+        StateEvent.ClearFeatureFlags clearFeatureFlags = StateEvent.ClearFeatureFlags.INSTANCE;
+        Iterator<T> it = getObservers$bugsnag_android_core_release().iterator();
+        while (it.hasNext()) {
+            ((StateObserver) it.next()).onStateChange(clearFeatureFlags);
+        }
+    }
+
+    /* JADX INFO: renamed from: component1, reason: from getter */
+    public final FeatureFlags getFeatureFlags() {
+        return this.featureFlags;
+    }
+
+    public final FeatureFlagState copy(FeatureFlags featureFlags) {
+        return new FeatureFlagState(featureFlags);
+    }
+
+    public final void emitObservableEvent() {
+        for (FeatureFlag featureFlag : toList()) {
+            String key = featureFlag.getKey();
+            String value = featureFlag.getValue();
+            if (!getObservers$bugsnag_android_core_release().isEmpty()) {
+                StateEvent.AddFeatureFlag addFeatureFlag = new StateEvent.AddFeatureFlag(key, value);
+                Iterator<T> it = getObservers$bugsnag_android_core_release().iterator();
+                while (it.hasNext()) {
+                    ((StateObserver) it.next()).onStateChange(addFeatureFlag);
+                }
+            }
+        }
+    }
+
+    public boolean equals(Object other) {
+        if (this == other) {
+            return true;
+        }
+        return (other instanceof FeatureFlagState) && kotlin.jvm.internal.l.c(this.featureFlags, ((FeatureFlagState) other).featureFlags);
+    }
+
+    public final FeatureFlags getFeatureFlags() {
+        return this.featureFlags;
+    }
+
+    public int hashCode() {
+        return this.featureFlags.hashCode();
+    }
+
+    public final List<FeatureFlag> toList() {
+        return this.featureFlags.toList();
+    }
+
+    public String toString() {
+        return "FeatureFlagState(featureFlags=" + this.featureFlags + ')';
+    }
+
+    public /* synthetic */ FeatureFlagState(FeatureFlags featureFlags, int i10, DefaultConstructorMarker defaultConstructorMarker) {
+        this((i10 & 1) != 0 ? new FeatureFlags() : featureFlags);
+    }
+
+    public final FeatureFlagState copy() {
+        return new FeatureFlagState(this.featureFlags.copy());
+    }
+
+    public FeatureFlagState(FeatureFlags featureFlags) {
+        this.featureFlags = featureFlags;
+    }
+
+    @Override // com.bugsnag.android.FeatureFlagAware
+    public void addFeatureFlag(String name, String variant) {
+        this.featureFlags.addFeatureFlag(name, variant);
+        if (getObservers$bugsnag_android_core_release().isEmpty()) {
+            return;
+        }
+        StateEvent.AddFeatureFlag addFeatureFlag = new StateEvent.AddFeatureFlag(name, variant);
+        Iterator<T> it = getObservers$bugsnag_android_core_release().iterator();
+        while (it.hasNext()) {
+            ((StateObserver) it.next()).onStateChange(addFeatureFlag);
+        }
+    }
+}

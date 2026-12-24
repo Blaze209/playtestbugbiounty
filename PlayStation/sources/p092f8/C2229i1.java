@@ -1,0 +1,49 @@
+package p092f8;
+
+import p093f9.c;
+import p093f9.d;
+import p093f9.e;
+
+/* JADX INFO: renamed from: f8.i1, reason: case insensitive filesystem */
+/* JADX INFO: compiled from: com.google.mlkit:language-id-common@@16.1.0 */
+/* JADX INFO: loaded from: classes2.dex */
+final class C2229i1 implements d {
+
+    /* JADX INFO: renamed from: a, reason: collision with root package name */
+    static final C2229i1 f33260a = new C2229i1();
+
+    /* JADX INFO: renamed from: b, reason: collision with root package name */
+    private static final c f33261b;
+
+    /* JADX INFO: renamed from: c, reason: collision with root package name */
+    private static final c f33262c;
+
+    /* JADX INFO: renamed from: d, reason: collision with root package name */
+    private static final c f33263d;
+
+    static {
+        c.b bVarA = c.a("identifyLanguageConfidenceThreshold");
+        C2233j c2233j = new C2233j();
+        c2233j.a(1);
+        f33261b = bVarA.b(c2233j.b()).a();
+        c.b bVarA2 = c.a("identifyAllLanguagesConfidenceThreshold");
+        C2233j c2233j2 = new C2233j();
+        c2233j2.a(2);
+        f33262c = bVarA2.b(c2233j2.b()).a();
+        c.b bVarA3 = c.a("confidenceThreshold");
+        C2233j c2233j3 = new C2233j();
+        c2233j3.a(3);
+        f33263d = bVarA3.b(c2233j3.b()).a();
+    }
+
+    private C2229i1() {
+    }
+
+    @Override // p093f9.d
+    public final /* bridge */ /* synthetic */ void a(Object obj, Object obj2) {
+        e eVar = (e) obj2;
+        eVar.c(f33261b, null);
+        eVar.c(f33262c, null);
+        eVar.c(f33263d, ((C2201d3) obj).a());
+    }
+}
